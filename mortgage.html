@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mortgage Calculator | Strong Together Financial Tools</title>
+    <style>
+        /* ===== GLOBAL STYLES - STRONG TOGETHER THEME ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, 'Segoe UI', system-ui, sans-serif;
+            background: #f0fdf4;
+            color: #14532d;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== WRAPPER ===== */
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* ===== HEADER / NAVIGATION - STRONG TOGETHER STYLE ===== */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #22c55e;
+            padding: 15px 0;
+            background: transparent;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #22c55e;
+        }
+
+        .main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .main-nav li {
+            list-style: none;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            color: #166534;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            background: #22c55e;
+            color: white;
+        }
+
+        .main-nav a.active {
+            background: #22c55e;
+            color: white;
+        }
+
+        /* ===== PAGE CONTENT ===== */
+        .page-content {
+            padding: 2rem 0;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #14532d;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-underline {
+            width: 70px;
+            height: 4px;
+            background: #22c55e;
+            margin: 0.6rem 0 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        /* ===== MORTGAGE CALCULATOR - EXACTLY AS PICTURE (Afrik Denou style) ===== */
+        /* This section preserves the original calculator look from the picture */
+        .calc-container {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            border: 1px solid #666;
+            background-color: #CCFFCC;
+            border-collapse: collapse;
+        }
+
+        .infoCell {
+            width: 70%;
+            padding: 25px 28px;
+            background-color: #CCFFCC;
+            color: #447744;
+            font-family: Georgia, Times, serif;
+            text-align: justify;
+            line-height: 1.45;
+            font-size: 1.5rem;
+            vertical-align: middle;
+            border-right: 1px solid #666;
+        }
+
+        .calcCell {
+            flex: 1;
+            padding: 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        @media screen and (max-width: 600px) {
+            .calc-container {
+                flex-direction: column;
+            }
+            .infoCell {
+                border-right: none;
+                border-bottom: 1px solid #666;
+            }
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        .calcBox {
+            width: 100%;
+            max-width: 320px;
+            padding: 15px 10px;
+            border: 2px solid #8C8C8C;
+            background-color: #555555;
+        }
+
+        .formTable {
+            width: 100%;
+            color: white;
+        }
+
+        .formTable td {
+            padding: 5px 5px;
+        }
+
+        .formTable td:first-child {
+            white-space: nowrap;
+            text-align: left;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            height: 30px;
+            padding: 0 5px;
+        }
+
+        .buttonStyle {
+            width: 80px;
+            height: 28px;
+            border: 1px solid #000;
+            background-color: #E0E0E0;
+            cursor: pointer;
+            font-size: 0.85rem;
+            box-shadow: inset 0 0 2px #999;
+        }
+
+        .buttonStyle:hover {
+            background-color: #D3D3D3;
+        }
+
+        .center-btn {
+            text-align: center;
+        }
+
+        .dollar-input {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dollar-input span {
+            position: absolute;
+            left: 8px;
+            color: black;
+            font-weight: bold;
+        }
+        
+        .dollar-input input {
+            padding-left: 22px;
+        }
+
+        select {
+            width: 70px;
+            height: 28px;
+            background-color: #FFFFFF;
+            border: 1px solid #000;
+            padding-left: 5px;
+        }
+
+        /* ===== FOOTER - STRONG TOGETHER STYLE ===== */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #14532d;
+            color: white;
+            font-weight: bold;
+            border-top: 3px solid #22c55e;
+            margin-top: auto;
+        }
+
+        @media (max-width: 680px) {
+            .page-content {
+                padding: 1rem 0;
+            }
+            .main-nav li a {
+                padding: 0.4rem 0.9rem;
+                font-size: 0.85rem;
+            }
+            .brand {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- HEADER / NAVIGATION - STRONG TOGETHER STYLES -->
+    <header class="site-header">
+        <div class="brand">Strong <span>Together</span></div>
+        <ul class="main-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="paycheck.html">Salary Calculator</a></li>
+            <li><a href="mortgage.html" class="active">Mortgage Calculator</a></li>
+            <li><a href="guestbook.php">Guest Book</a></li>
+             <li><a href="Student_Directory.php">Student Directory</a></li>
+             <li><a href="book_finder.php">Book Finder</a></li>
+        </ul>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="page-content">
+        <h1 class="page-title">Mortgage Calculator</h1>
+        <div class="title-underline"></div>
+        
+        <!-- MORTGAGE CALCULATOR - EXACTLY AS THE PICTURE (Afrik Denou style preserved) -->
+        <div class="calc-container">
+            <!-- LEFT SIDE TEXT - from picture -->
+            <div class="infoCell">
+                To use the Home Mortgage Calculator enter the amount of the mortgage, the interest of the loan, and the number of years. Then click on the "Calculate" button to see an estimate of your monthly payment.
+            </div>
+
+            <!-- RIGHT SIDE CALCULATOR - exact match to picture -->
+            <div class="calcCell">
+                <div class="calcBox">
+                    <form name="Form1" id="mortgageForm">
+                        <table class="formTable">
+                            <!-- Mortgage field with dollar sign -->
+                            <tr>
+                                <td>Mortgage:</td>
+                                <td>
+                                    <div class="dollar-input">
+                                        <span>$</span>
+                                        <input type="text" name="Amount" id="mortgageAmount" value="">
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Interest field with example -->
+                            <tr>
+                                <td>Interest (e.g. 7.9):</td>
+                                <td><input type="text" name="Rate" id="interestRate" value=""></td>
+                            </tr>
+                            <!-- Years dropdown - default 0 as shown in picture -->
+                            <tr>
+                                <td>Years:</td>
+                                <td>
+                                    <select name="Years" id="yearsSelect">
+                                        <option value="30">30</option>
+                                        <option value="25">25</option>
+                                        <option value="20">20</option>
+                                        <option value="15">15</option>
+                                        <option value="10">10</option>
+                                        <option value="5">5</option>
+                                        <option value="0" selected>0</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <!-- Buttons row -->
+                            <tr>
+                                <td class="center-btn">
+                                    <input type="button" class="buttonStyle" value="Calculate" onclick="mortCalc()">
+                                </td>
+                                <td>
+                                    <input type="button" class="buttonStyle" value="Reset" onclick="resetForm()">
+                                </td>
+                            </tr>
+                            <!-- Result row -->
+                            <tr>
+                                <td>Your monthly payment:</td>
+                                <td><input type="text" name="Payment" id="paymentField" readonly></td>
+                            </tr>
+                        </table>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER - STRONG TOGETHER STYLE -->
+    <footer class="footer">
+        Strong Together-Designed by Medede Kanaza.
+    </footer>
+</div>
+
+<script>
+    // Mortgage Calculator Function - exactly as picture
+    function mortCalc() {
+        // Get form elements
+        const amountInput = document.getElementById('mortgageAmount');
+        const rateInput = document.getElementById('interestRate');
+        const yearsSelect = document.getElementById('yearsSelect');
+        const paymentField = document.getElementById('paymentField');
+
+        let principal = parseFloat(amountInput.value);
+        let yearlyRate = parseFloat(rateInput.value);
+        let years = parseInt(yearsSelect.value);
+
+        // Validation
+        if (isNaN(principal) || principal <= 0) {
+            alert("Please enter a valid mortgage amount.");
+            return;
+        }
+        if (isNaN(yearlyRate) || yearlyRate < 0) {
+            alert("Please enter a valid interest rate.");
+            return;
+        }
+        if (isNaN(years) || years <= 0) {
+            alert("Please select a valid number of years (greater than 0).");
+            return;
+        }
+
+        // Calculate monthly payment
+        let monthlyRate = (yearlyRate / 100) / 12;
+        let totalPayments = years * 12;
+        let monthlyPayment;
+
+        if (monthlyRate === 0) {
+            monthlyPayment = principal / totalPayments;
+        } else {
+            let x = Math.pow(1 + monthlyRate, totalPayments);
+            monthlyPayment = (principal * x * monthlyRate) / (x - 1);
+        }
+
+        // Display result
+        if (!isNaN(monthlyPayment) && isFinite(monthlyPayment) && monthlyPayment > 0) {
+            paymentField.value = "$" + monthlyPayment.toFixed(2);
+        } else {
+            paymentField.value = "Error";
+        }
+    }
+
+    // Reset function - clears fields and sets Years back to 0 (matches picture)
+    function resetForm() {
+        document.getElementById('mortgageAmount').value = '';
+        document.getElementById('interestRate').value = '';
+        document.getElementById('yearsSelect').value = '0';
+        document.getElementById('paymentField').value = '';
+    }
+</script>
+</body>
+</html>
